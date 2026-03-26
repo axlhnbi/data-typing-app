@@ -25,13 +25,27 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+.pd-12{
+    padding: 12px;
+}
+.pd-16{
+    padding: 16px;
+}
+.mgr-10{
+    margin-right: 10px;
+}
+.mgb-12{
+    margin-bottom: 12px;
+}
+.d-flex{
+    display: flex;
+}
+.align-it-center{
+    align-items: center;
+}
+.justify-sp-between{
+    justify-content: space-between;
+}
+.fs-20{
+    font-size: 20px;
+}

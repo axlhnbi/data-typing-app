@@ -1,17 +1,49 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>
-      Tab 1
+      Data Yang Sudah Diinput
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="pd-12">
+    <ion-button expand="full" class="mgb-12" shape="round" color="success" (click)="downloadAll()">
+      <ion-icon name="cloud-download-outline" class="mgr-10"></ion-icon>
+      Download Semua Data
+    </ion-button>
+    <ion-button expand="full" shape="round" fill="outline" color="danger" (click)="confirmDelete('', true)">
+      <ion-icon name="trash-outline" class="mgr-10"></ion-icon>
+      Hapus Semua Data
+    </ion-button>
+  </div>
+  <div class="pd-16">
+  <ion-refresher slot="fixed" (ionRefresh)="getData($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+    <ion-card *ngFor="let item of list; let i = index">
+      <ion-card-header>
+        <div class="d-flex align-it-center justify-sp-between">
+          <ion-card-title>{{ i + 1 }}. {{ item.id }}</ion-card-title>
+          <ion-button fill="clear" (click)="setOpen(true, item.id)">
+            <ion-icon name="ellipsis-vertical-outline" class="fs-20 mgr-10"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-card-subtitle>{{ utility.formatDate(item.last_modified, 'DD MMMM YYYY') }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>Waktu Diinput: {{ utility.formatDate(item.input_date, 'DD MMMM YYYY : HH:mm') }}</ion-card-content>
+    </ion-card>
+    <div class="empty-text" *ngIf="list && list.length <= 0">
+      Belum ada data
+    </div>
+  </div>
+   <ion-action-sheet   
+        [isOpen]="isActionSheetOpen"  
+        [header]="'Pilih Opsi Untuk Data '+id" 
+        [buttons]="actionSheetButtons" 
+        (didDismiss)="onDismissActionSheet($event)"
+        mode="ios"
+      >
+    </ion-action-sheet>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
 </ion-content>
